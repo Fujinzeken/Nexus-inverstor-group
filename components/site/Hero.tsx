@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 
 export function Hero() {
+  const t = useTranslations("Hero");
   return (
     <section className="relative overflow-hidden">
       {/* Ambient background glow */}
@@ -26,27 +28,26 @@ export function Hero() {
         <div className="lg:col-span-7 animate-fade-up">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-accent" />
-            <span className="eyebrow">Venture Investments · Uzbekistan</span>
+            <span className="eyebrow">{t("eyebrow")}</span>
           </div>
 
           <h1 className="mt-6 text-balance font-semibold tracking-tight text-foreground text-[clamp(2.5rem,5vw+1rem,5.25rem)] leading-[1.02]">
-            Investing in the{" "}
-            <span className="text-gradient">founders</span>
-            <br className="hidden sm:block" /> building tomorrow.
+            {t("headlineBefore")}{" "}
+            <span className="text-gradient">{t("headlineHighlight")}</span>
+            <br className="hidden sm:block" /> {t("headlineAfter")}
           </h1>
 
           <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-[17px]">
-            Nexus Club connects vetted Uzbek investors with high-conviction
-            global startups — from due diligence to successful exit.
+            {t("description")}
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <Button href="#apply" variant="primary" size="lg">
-              Apply as a Startup
+              {t("applyCta")}
               <span aria-hidden className="text-base">→</span>
             </Button>
             <Button href="#portfolio" variant="ghost" size="lg">
-              View Portfolio
+              {t("portfolioCta")}
             </Button>
           </div>
 
@@ -59,7 +60,7 @@ export function Hero() {
                 />
               ))}
             </div>
-            <span className="eyebrow">Backed by 20+ active members</span>
+            <span className="eyebrow">{t("socialProof")}</span>
           </div>
         </div>
 

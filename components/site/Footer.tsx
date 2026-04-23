@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { SVGProps } from "react";
+import { useTranslations } from "next-intl";
 
 // Channel list (Telegram / Instagram / YouTube) sourced from slide 12 of the
 // deck. Email and tagline are placeholders the client can swap.
@@ -9,14 +10,6 @@ import type { SVGProps } from "react";
 // reasons, so we use the official Simple Icons paths directly — no extra
 // dependency, and we can colour them with currentColor like any other icon.
 
-const SITE_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#members", label: "Members" },
-  { href: "#media", label: "Media" },
-  { href: "#apply", label: "Apply" },
-];
 
 function TelegramIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -49,6 +42,14 @@ const SOCIALS = [
 ];
 
 export function Footer() {
+  const t = useTranslations("Footer");
+  const SITE_LINKS = [
+    { href: "#about", label: t("linkAbout") },
+    { href: "#services", label: t("linkServices") },
+    { href: "#portfolio", label: t("linkPortfolio") },
+    { href: "#members", label: t("linkMembers") },
+    { href: "#apply", label: t("linkApply") },
+  ];
   return (
     <footer className="relative border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-16">
@@ -64,20 +65,20 @@ export function Footer() {
                 className="h-8 w-8"
               />
               <span className="text-base font-semibold tracking-tight text-foreground">
-                Nexus Club
+                {t("brand")}
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Venture investments, Uzbekistan.
+              {t("tagline")}
             </p>
             <p className="mt-8 text-xs text-muted">
-              © 2026 Nexus Capital Management. All rights reserved.
+              {t("copyright")}
             </p>
           </div>
 
           {/* Site links */}
           <div className="lg:col-span-4">
-            <div className="eyebrow">Explore</div>
+            <div className="eyebrow">{t("exploreHeading")}</div>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
               {SITE_LINKS.map((link) => (
                 <li key={link.href}>
@@ -94,7 +95,7 @@ export function Footer() {
 
           {/* Contact + social */}
           <div className="lg:col-span-3">
-            <div className="eyebrow">Get in touch</div>
+            <div className="eyebrow">{t("getInTouchHeading")}</div>
             <a
               href="mailto:hello@nexusclub.uz"
               className="mt-4 block text-sm text-foreground transition-colors duration-200 hover:text-accent"

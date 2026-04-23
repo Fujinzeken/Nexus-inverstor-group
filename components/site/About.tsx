@@ -3,6 +3,7 @@
 // - Founder bios and headshots from slide 2
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 type Founder = {
   name: string;
@@ -37,6 +38,7 @@ const FOUNDERS: Founder[] = [
 ];
 
 export function About() {
+  const t = useTranslations("About");
   return (
     <section
       id="about"
@@ -53,12 +55,12 @@ export function About() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-accent" />
-            <span className="eyebrow">About · Why Now</span>
+            <span className="eyebrow">{t("eyebrow")}</span>
             <span className="h-px w-8 bg-accent" />
           </div>
           <h2 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            The next trillion dollars is{" "}
-            <span className="text-gradient">venture-backed</span>
+            {t("headlineBefore")}{" "}
+            <span className="text-gradient">{t("headlineHighlight")}</span>
           </h2>
         </div>
 
@@ -67,24 +69,24 @@ export function About() {
           {/* 1995 block */}
           <div className="lg:col-span-4">
             <div className="relative h-full rounded-3xl border border-border bg-background-elevated/40 p-8 backdrop-blur-sm">
-              <div className="eyebrow">S&P 500 Top 10 · 1995</div>
+              <div className="eyebrow">{t("block1995Eyebrow")}</div>
               <div className="mt-6 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
                 $461B
               </div>
-              <div className="mt-2 text-sm text-muted">Combined market cap</div>
+              <div className="mt-2 text-sm text-muted">{t("block1995Caption")}</div>
               <div className="mt-8 h-px w-full bg-border" />
               <div className="mt-6 flex items-end justify-between gap-4">
                 <div>
                   <div className="text-3xl font-semibold text-foreground">
                     16.6%
                   </div>
-                  <div className="mt-1 text-xs text-muted">Technology</div>
+                  <div className="mt-1 text-xs text-muted">{t("sectorTech")}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-3xl font-semibold text-muted">
                     83.4%
                   </div>
-                  <div className="mt-1 text-xs text-muted">Other industries</div>
+                  <div className="mt-1 text-xs text-muted">{t("sectorOther")}</div>
                 </div>
               </div>
             </div>
@@ -99,12 +101,12 @@ export function About() {
                 className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,182,255,0.25),transparent_65%)] blur-2xl"
               />
               <div className="relative">
-                <div className="eyebrow text-accent">S&P 500 Top 10 · 2025</div>
+                <div className="eyebrow text-accent">{t("block2025Eyebrow")}</div>
                 <div className="mt-6 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
                   $25.5T
                 </div>
                 <div className="mt-2 text-sm text-muted">
-                  Combined market cap · 55× growth
+                  {t("block2025Caption")}
                 </div>
                 <div className="mt-8 h-px w-full bg-border" />
                 <div className="mt-6 flex items-end justify-between gap-4">
@@ -112,14 +114,14 @@ export function About() {
                     <div className="text-3xl font-semibold text-gradient">
                       91.6%
                     </div>
-                    <div className="mt-1 text-xs text-muted">Technology</div>
+                    <div className="mt-1 text-xs text-muted">{t("sectorTech")}</div>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-semibold text-muted">
                       8.4%
                     </div>
                     <div className="mt-1 text-xs text-muted">
-                      Other industries
+                      {t("sectorOther")}
                     </div>
                   </div>
                 </div>
@@ -131,18 +133,19 @@ export function About() {
           <div className="lg:col-span-4">
             <div className="flex h-full flex-col justify-between rounded-3xl border border-border bg-background-elevated/40 p-8 backdrop-blur-sm">
               <div>
-                <div className="eyebrow">The shift</div>
+                <div className="eyebrow">{t("shiftEyebrow")}</div>
                 <p className="mt-6 text-balance text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
-                  In 30 years, technology went from a sliver to nearly all of
-                  the world&apos;s most valuable companies.
+                  {t("shiftBody")}
                 </p>
               </div>
               <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5">
                 <div className="text-4xl font-semibold text-gradient">75%</div>
                 <p className="mt-2 text-sm leading-relaxed text-foreground">
-                  of today&apos;s top tech companies are{" "}
-                  <span className="font-semibold">venture-backed</span> — and
-                  the next generation is being funded right now.
+                  {t("shiftCalloutBefore")}{" "}
+                  <span className="font-semibold">
+                    {t("shiftCalloutHighlight")}
+                  </span>{" "}
+                  {t("shiftCalloutAfter")}
                 </p>
               </div>
             </div>
@@ -152,13 +155,12 @@ export function About() {
         {/* Mission statement */}
         <div className="mt-20 mx-auto max-w-3xl text-center">
           <p className="text-balance text-xl leading-relaxed text-muted sm:text-2xl">
-            Nexus Club exists to give serious Uzbek investors a seat at that
-            table — pooling capital, expertise, and conviction to back the
-            founders building the next decade.
+            {t("mission")}
           </p>
         </div>
 
-        {/* Leadership */}
+        {/* Leadership — hidden for now */}
+        {false && (
         <div className="mt-24">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -182,6 +184,7 @@ export function About() {
             ))}
           </ul>
         </div>
+        )}
       </div>
     </section>
   );

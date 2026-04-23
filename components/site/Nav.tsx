@@ -3,16 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
-
-const NAV_LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#members", label: "Members" },
-  { href: "#media", label: "Media" },
-];
+import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 
 export function Nav() {
+  const t = useTranslations("Nav");
+  const NAV_LINKS = [
+    { href: "#about", label: t("about") },
+    { href: "#portfolio", label: t("portfolio") },
+    { href: "#members", label: t("members") },
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -71,20 +72,21 @@ export function Nav() {
         </ul>
 
         <div className="hidden lg:flex items-center gap-3">
+          <LocaleSwitcher />
           <Link
             href="#login"
             className="text-sm text-muted hover:text-foreground transition-colors duration-200"
           >
-            Login
+            {t("login")}
           </Link>
           <Button href="#apply" variant="primary" size="md">
-            Apply as Startup
+            {t("applyAsStartup")}
           </Button>
         </div>
 
         <button
           type="button"
-          aria-label="Toggle menu"
+          aria-label={t("toggleMenu")}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="lg:hidden flex flex-col gap-1.5 p-2 -mr-2"
@@ -128,15 +130,18 @@ export function Nav() {
           </ul>
           <div className="flex flex-col gap-3 pt-2">
             <Button href="#apply" variant="primary" size="lg">
-              Apply as Startup
+              {t("applyAsStartup")}
             </Button>
             <Link
               href="#login"
               onClick={() => setOpen(false)}
               className="text-center text-sm text-muted py-2"
             >
-              Login
+              {t("login")}
             </Link>
+            <div className="flex justify-center pt-2">
+              <LocaleSwitcher />
+            </div>
           </div>
         </div>
       </div>

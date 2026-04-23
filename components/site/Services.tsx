@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 type Pillar = {
   num: string;
@@ -6,40 +7,40 @@ type Pillar = {
   body: string;
 };
 
-const PILLARS: Pillar[] = [
-  {
-    num: "01",
-    title: "Exclusive Startup Investments",
-    body: "Access to vetted, high-conviction deals not available on the open market.",
-  },
-  {
-    num: "02",
-    title: "Expert Due Diligence",
-    body: "Independent evaluation, legal review, and structured documentation by our team.",
-  },
-  {
-    num: "03",
-    title: "Innovation to Market",
-    body: "Helping innovative startups integrate with existing businesses and scale.",
-  },
-  {
-    num: "04",
-    title: "Global Market Access",
-    body: "Investing in startups operating across international markets, not just locally.",
-  },
-  {
-    num: "05",
-    title: "Professional Management",
-    body: "Active monitoring, hands-on support, and strategic guidance through every stage.",
-  },
-  {
-    num: "06",
-    title: "Successful Exit Strategy",
-    body: "Structured paths to liquidity — from secondary sales to acquisitions and IPOs.",
-  },
-];
-
 export function Services() {
+  const t = useTranslations("Services");
+  const PILLARS: Pillar[] = [
+    {
+      num: "01",
+      title: t("pillars.exclusiveTitle"),
+      body: t("pillars.exclusiveBody"),
+    },
+    {
+      num: "02",
+      title: t("pillars.diligenceTitle"),
+      body: t("pillars.diligenceBody"),
+    },
+    {
+      num: "03",
+      title: t("pillars.innovationTitle"),
+      body: t("pillars.innovationBody"),
+    },
+    {
+      num: "04",
+      title: t("pillars.globalTitle"),
+      body: t("pillars.globalBody"),
+    },
+    {
+      num: "05",
+      title: t("pillars.managementTitle"),
+      body: t("pillars.managementBody"),
+    },
+    {
+      num: "06",
+      title: t("pillars.exitTitle"),
+      body: t("pillars.exitBody"),
+    },
+  ];
   const left = PILLARS.slice(0, 3);
   const right = PILLARS.slice(3, 6);
 
@@ -58,15 +59,15 @@ export function Services() {
         <div className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3">
             <span className="h-px w-8 bg-accent" />
-            <span className="eyebrow">What we do</span>
+            <span className="eyebrow">{t("eyebrow")}</span>
             <span className="h-px w-8 bg-accent" />
           </div>
           <h2 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
-            A complete venture <span className="text-gradient">playbook</span>
+            {t("headlineBefore")}{" "}
+            <span className="text-gradient">{t("headlineHighlight")}</span>
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Six pillars that take a startup from first introduction all the way
-            to a successful exit.
+            {t("description")}
           </p>
         </div>
 
@@ -121,8 +122,162 @@ export function Services() {
             <PillarCard key={p.num} pillar={p} side="left" delay={0} />
           ))}
         </div>
+
+        {/* Proof — club portfolio timeline */}
+        <PortfolioTimeline />
       </div>
     </section>
+  );
+}
+
+type TimelineNodeData = {
+  name: string;
+  sector: string;
+  logo: string;
+  caption: string;
+};
+
+function PortfolioTimeline() {
+  const t = useTranslations("Services");
+  const TIMELINE_NODES: TimelineNodeData[] = [
+    {
+      name: "joymee",
+      sector: t("sectorRealEstate"),
+      logo: "/assets/joymee.svg",
+      caption: t("proofFirstInvestment"),
+    },
+    {
+      name: "AliPos",
+      sector: t("sectorPosErp"),
+      logo: "/assets/alipos.webp",
+      caption: t("proofSecondInvestment"),
+    },
+  ];
+
+  return (
+    <div className="relative mt-24 overflow-hidden rounded-3xl border border-accent/25 bg-background-elevated/50 p-8 backdrop-blur-sm sm:p-12 lg:mt-28 lg:p-16">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,182,255,0.28),transparent_65%)] blur-3xl"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(138,107,255,0.22),transparent_65%)] blur-3xl"
+      />
+
+      {/* Hero stat */}
+      <div className="relative flex flex-col items-center text-center">
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 bg-accent" />
+          <span className="eyebrow">{t("proofEyebrow")}</span>
+          <span className="h-px w-8 bg-accent" />
+        </div>
+        <div className="mt-6 text-[72px] font-semibold leading-none tracking-tight sm:text-[96px] lg:text-[120px]">
+          <span className="text-gradient drop-shadow-[0_10px_40px_rgba(79,182,255,0.35)]">
+            $170K
+          </span>
+        </div>
+        <div className="mt-4 text-base text-muted sm:text-lg">
+          {t("proofSubtitle")}
+        </div>
+      </div>
+
+      {/* Desktop horizontal timeline */}
+      <div className="relative mt-16 hidden md:block lg:mt-20">
+        <div
+          aria-hidden
+          className="absolute left-[16.66%] right-[16.66%] top-3 h-px bg-linear-to-r from-accent via-accent to-accent/0"
+        />
+        <div className="relative grid grid-cols-3">
+          {TIMELINE_NODES.map((node) => (
+            <TimelineNode key={node.name} node={node} />
+          ))}
+          <div className="flex flex-col items-center">
+            <span className="relative flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-accent/50 bg-background" />
+            <span aria-hidden className="mt-2 h-10 w-px bg-border/40" />
+            <div className="h-20 w-20" aria-hidden />
+            <div className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-muted">
+              {t("proofAndCounting")}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile vertical timeline */}
+      <div className="relative mt-12 md:hidden">
+        <div
+          aria-hidden
+          className="absolute left-3 top-3 bottom-8 w-px bg-linear-to-b from-accent via-accent to-accent/0"
+        />
+        <ul className="relative space-y-8">
+          {TIMELINE_NODES.map((node) => (
+            <li key={node.name} className="flex items-start gap-5">
+              <span className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_16px_rgba(79,182,255,0.5)]">
+                <span className="absolute inset-0 rounded-full bg-accent/30 animate-pulse" />
+                <span className="relative h-1.5 w-1.5 rounded-full bg-accent" />
+              </span>
+              <div className="flex items-center gap-4">
+                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white">
+                  <Image
+                    src={node.logo}
+                    alt={`${node.name} logo`}
+                    fill
+                    sizes="56px"
+                    className="object-contain p-1.5"
+                  />
+                </div>
+                <div>
+                  <div className="text-base font-semibold text-foreground">
+                    {node.name}
+                  </div>
+                  <div className="text-xs text-muted">{node.sector}</div>
+                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-accent/80">
+                    {node.caption}
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+          <li className="flex items-center gap-5">
+            <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-dashed border-accent/50 bg-background" />
+            <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">
+              {t("proofAndCounting")}
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function TimelineNode({ node }: { node: TimelineNodeData }) {
+  return (
+    <div className="flex flex-col items-center">
+      <span className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_24px_rgba(79,182,255,0.6)]">
+        <span className="absolute inset-0 rounded-full bg-accent/30 animate-pulse" />
+        <span className="relative h-2 w-2 rounded-full bg-accent" />
+      </span>
+      <span
+        aria-hidden
+        className="mt-2 h-10 w-px bg-linear-to-b from-accent/60 to-border"
+      />
+      <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white">
+        <Image
+          src={node.logo}
+          alt={`${node.name} logo`}
+          fill
+          sizes="80px"
+          className="object-contain p-3"
+        />
+      </div>
+      <div className="mt-4 text-base font-semibold text-foreground">
+        {node.name}
+      </div>
+      <div className="mt-1 text-xs text-muted">{node.sector}</div>
+      <div className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-accent/80">
+        {node.caption}
+      </div>
+    </div>
   );
 }
 
