@@ -61,24 +61,24 @@ export function Nav() {
         <ul className="hidden lg:flex items-center gap-9">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <Link
+              <a
                 href={link.href}
                 className="text-sm text-muted hover:text-foreground transition-colors duration-200"
               >
                 {link.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
 
         <div className="hidden lg:flex items-center gap-3">
           <LocaleSwitcher />
-          <Link
+          <a
             href="#login"
             className="text-sm text-muted hover:text-foreground transition-colors duration-200"
           >
             {t("login")}
-          </Link>
+          </a>
           <Button href="#apply" variant="primary" size="md">
             {t("applyAsStartup")}
           </Button>
@@ -118,13 +118,13 @@ export function Nav() {
           <ul className="flex flex-col gap-5">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <Link
+                <a
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="text-2xl font-medium text-foreground"
                 >
                   {link.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -132,13 +132,13 @@ export function Nav() {
             <Button href="#apply" variant="primary" size="lg">
               {t("applyAsStartup")}
             </Button>
-            <Link
+            <a
               href="#login"
               onClick={() => setOpen(false)}
               className="text-center text-sm text-muted py-2"
             >
               {t("login")}
-            </Link>
+            </a>
             <div className="flex justify-center pt-2">
               <LocaleSwitcher />
             </div>

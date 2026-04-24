@@ -6,28 +6,72 @@ import { useTranslations } from "next-intl";
 type Member = {
   name: string;
   logo: string;
+  // Per-logo visual scale to compensate for inconsistent source crops/padding.
+  // Default = scale-100. Use the Tailwind class string.
+  scale?: string;
+  // Skip the universal white-silhouette filter. Used for the Shaffof JPG
+  // (no transparent bg — the filter would render it as a solid white block).
+  // Remove this flag once a transparent version is supplied.
+  noFilter?: boolean;
+  // Render the company name beside the logo in the marquee pill. Default:
+  // false — most logos already include the name as part of the mark, so a
+  // separate label would be redundant.
+  showName?: boolean;
 };
 
 const MEMBERS: Member[] = [
-  { name: "Shaffof", logo: "/assets/members/IMG_1408.JPG" },
-  { name: "Space Coworking", logo: "/assets/members/IMG_1409.PNG" },
-  { name: "Xorozman Oil", logo: "/assets/members/IMG_1411.JPG" },
-  { name: "Royal Taxi", logo: "/assets/members/IMG_1414.PNG" },
-  { name: "GDF", logo: "/assets/members/IMG_1415.JPG" },
-  { name: "Sun-Hightech", logo: "/assets/members/IMG_1416.PNG" },
-  { name: "Max Way", logo: "/assets/members/IMG_1417.PNG" },
-  { name: "Rozmetov", logo: "/assets/members/IMG_1418.JPG" },
-  { name: "UTax", logo: "/assets/members/IMG_1420.PNG" },
-  { name: "ProCab", logo: "/assets/members/IMG_1421.JPG" },
-  { name: "Orient Group", logo: "/assets/members/IMG_1422.JPG" },
-  { name: "Alutex", logo: "/assets/members/alutex.jpg" },
+  { name: "Shaffof", logo: "/assets/members/IMG_1408.JPG", noFilter: true },
+  { name: "Space Coworking", logo: "/assets/members/IMG_1409.png" },
+  { name: "Xorozman Oil", logo: "/assets/members/IMG_1411.png" },
+  {
+    name: "Royal Taxi",
+    logo: "/assets/members/IMG_1414.png",
+    scale: "scale-[1.7]",
+  },
+  { name: "GDF", logo: "/assets/members/IMG_1415.png" },
+  {
+    name: "Sun-Hightech",
+    logo: "/assets/members/IMG_1416.png",
+    scale: "scale-150",
+  },
+  { name: "Max Way", logo: "/assets/members/IMG_1417.png" },
+  { name: "Rozmetov", logo: "/assets/members/IMG_1418.png" },
+  {
+    name: "UTax",
+    logo: "/assets/members/IMG_1420.png",
+    scale: "scale-150",
+  },
+  {
+    name: "ProCab",
+    logo: "/assets/members/IMG_1421.png",
+    scale: "scale-150",
+  },
+  {
+    name: "Orient Group",
+    logo: "/assets/members/IMG_1422.png",
+    scale: "scale-[1.7]",
+  },
+  {
+    name: "Alutex",
+    logo: "/assets/members/alutex.png",
+    scale: "scale-150",
+  },
   {
     name: "Founders Hub",
     logo: "/assets/members/foundershub-logo-inverted-rgb-1200px-w-72ppi.png",
+    scale: "scale-150",
   },
-  { name: "Samexpress", logo: "/assets/members/samexpress.jpg" },
-  { name: "Universalbank", logo: "/assets/members/tg_image_466448288.png" },
-  { name: "Trustbank", logo: "/assets/members/trastbank.svg" },
+  { name: "Sam Express", logo: "/assets/members/samexpress.png" },
+  {
+    name: "Universalbank",
+    logo: "/assets/members/tg_image_466448288.png",
+    scale: "scale-[1.7]",
+  },
+  {
+    name: "Trustbank",
+    logo: "/assets/members/trastbank.svg",
+    scale: "scale-150",
+  },
 ];
 
 const ROW_A = MEMBERS.slice(0, 8);
@@ -66,13 +110,11 @@ export function Members() {
       </div>
 
       {/* Members marquee */}
-      <div className="mt-20">
+      <div className="mt-16">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <p className="eyebrow text-center">
-            {t("foundingMembers")}
-          </p>
+          <p className="eyebrow text-center">{t("foundingMembers")}</p>
         </div>
-        <div className="mt-8 space-y-5 marquee-mask">
+        <div className="mt-8 space-y-4 marquee-mask">
           <MarqueeRow items={ROW_A} direction="left" />
           <MarqueeRow items={ROW_B} direction="right" />
         </div>
@@ -140,7 +182,7 @@ function MarqueeRow({
 
   return (
     <div className="flex overflow-hidden">
-      <div className={`flex shrink-0 gap-5 pr-5 ${animClass}`}>
+      <div className={`flex shrink-0 gap-4 pr-4 ${animClass}`}>
         {doubled.map((member, i) => (
           <MemberMark key={`${member.name}-${i}`} member={member} />
         ))}
@@ -150,15 +192,20 @@ function MarqueeRow({
 }
 
 function MemberMark({ member }: { member: Member }) {
+  const logoFilter = member.noFilter ? "" : "brightness-0 invert";
+
   return (
-    <div className="group flex h-20 w-64 shrink-0 items-center gap-4 rounded-xl border border-border bg-background-elevated/30 px-4 transition-all duration-300 hover:border-accent/40 hover:bg-background-elevated/60">
-      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+    <div
+      className="group flex h-20 w-64 shrink-0 items-center gap-4 rounded-xl border border-border bg-background-elevated/30 px-4 transition-all duration-300 hover:border-accent/40 hover:bg-background-elevated/60"
+      title={member.name}
+    >
+      <div className="relative h-12 w-12 shrink-0">
         <Image
           src={member.logo}
           alt={`${member.name} logo`}
           fill
           sizes="48px"
-          className="object-contain"
+          className={`object-contain ${logoFilter} ${member.scale ?? ""}`}
         />
       </div>
       <span className="flex-1 truncate text-sm font-semibold tracking-tight text-muted transition-colors duration-300 group-hover:text-foreground">
