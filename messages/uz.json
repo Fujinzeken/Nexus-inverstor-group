@@ -121,6 +121,15 @@
     "increase": "Oshirish",
     "disclaimer": "Biz har bir arizani ko'rib chiqamiz. Yuborish orqali Nexus Club jamoasi siz bilan bog'lanishiga roziligingizni bildirasiz.",
     "submit": "Arizani yuborish",
+    "submitting": "Yuborilmoqda…",
+    "successTitle": "Ariza qabul qilindi",
+    "successMessage": "Rahmat — arizangiz Nexus Club navbatiga qo'shildi. Jamoa har bir arizani ko'rib chiqadi va siz ko'rsatgan aloqa ma'lumotlari orqali bog'lanadi.",
+    "error": {
+      "rateLimited": "Iltimos, qayta yuborishdan oldin bir daqiqa kuting.",
+      "delivery": "Arizani yetkazib bo'lmadi. Iltimos, biroz vaqtdan keyin qayta urinib ko'ring.",
+      "network": "Tarmoq xatosi — ulanishni tekshiring va qayta urinib ko'ring.",
+      "generic": "Nimadir noto'g'ri ketdi. Iltimos qayta urinib ko'ring yoki xato takrorlansa hello@nexusclub.uz manziliga yozing."
+    },
     "directions": {
       "ai": "AI / Mashinaviy o'rganish",
       "fintech": "FinTech",

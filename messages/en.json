@@ -121,6 +121,15 @@
     "increase": "Increase",
     "disclaimer": "We review every application. By submitting you agree to be contacted by the Nexus Club team.",
     "submit": "Submit application",
+    "submitting": "Sending…",
+    "successTitle": "Application received",
+    "successMessage": "Thanks — your application is in the Nexus Club queue. The team reviews every submission and will reach out via the contact details you provided.",
+    "error": {
+      "rateLimited": "Please wait a minute before submitting again.",
+      "delivery": "We couldn't deliver your application. Please try again in a moment.",
+      "network": "Network error — check your connection and try again.",
+      "generic": "Something went wrong. Please try again, or email hello@nexusclub.uz if it keeps failing."
+    },
     "directions": {
       "ai": "AI / Machine Learning",
       "fintech": "FinTech",

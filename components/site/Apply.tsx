@@ -150,13 +150,75 @@ export function Apply() {
 
 function ApplyForm() {
   const t = useTranslations("Apply");
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    // Intentionally inert until backend is wired.
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [errorKey, setErrorKey] = useState<
+    "rateLimited" | "delivery" | "network" | "generic"
+  >("generic");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (status === "submitting") return;
+
+    setStatus("submitting");
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const res = await fetch("/api/apply", {
+        method: "POST",
+        body: formData,
+      });
+      const data: { ok: boolean; error?: string } = await res
+        .json()
+        .catch(() => ({ ok: false }));
+
+      if (!res.ok || !data.ok) {
+        if (res.status === 429) setErrorKey("rateLimited");
+        else if (data.error === "delivery-failed") setErrorKey("delivery");
+        else setErrorKey("generic");
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+    } catch {
+      setErrorKey("network");
+      setStatus("error");
+    }
   };
+
+  if (status === "success") {
+    return (
+      <div className="mx-auto max-w-xl rounded-3xl border border-accent/30 bg-background/40 p-10 text-center sm:p-12">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-accent/40 bg-accent/15 text-accent">
+          <CheckIcon className="h-6 w-6" />
+        </div>
+        <h3 className="mt-6 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          {t("successTitle")}
+        </h3>
+        <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+          {t("successMessage")}
+        </p>
+      </div>
+    );
+  }
+
+  const submitting = status === "submitting";
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* Honeypot — visually hidden but in the DOM. Humans skip it; bots fill
+          everything, which lets the API quietly drop their submission. */}
+      <input
+        type="text"
+        name="hp_company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+      />
+
       <div className="grid grid-cols-1 gap-x-6 gap-y-6 md:grid-cols-6">
         <div className="md:col-span-3">
           <Field label={t("fieldStartupName")} htmlFor="startup-name" required>
@@ -367,15 +429,39 @@ function ApplyForm() {
         </div>
       </div>
 
+      {status === "error" && (
+        <div
+          role="alert"
+          className="mt-8 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+        >
+          {t(`error.${errorKey}`)}
+        </div>
+      )}
+
       <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted sm:max-w-md">
-          {t("disclaimer")}
-        </p>
-        <Button size="lg" type="submit">
-          {t("submit")}
+        <p className="text-xs text-muted sm:max-w-md">{t("disclaimer")}</p>
+        <Button size="lg" type="submit" disabled={submitting}>
+          {submitting ? t("submitting") : t("submit")}
         </Button>
       </div>
     </form>
+  );
+}
+
+function CheckIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
   );
 }
 
