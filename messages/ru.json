@@ -37,9 +37,8 @@
       "exitBody": "Структурированные пути к ликвидности — от вторичных продаж до поглощений и IPO."
     },
     "proofEyebrow": "Портфель клуба · пока что",
-    "proofSubtitle": "уже размещено в портфеле клуба",
-    "proofFirstInvestment": "1-я инвестиция",
-    "proofSecondInvestment": "2-я инвестиция",
+    "proofDeployedLabel": "размещено",
+    "proofStartupsLabel": "{count, plural, one {стартап} few {стартапа} many {стартапов} other {стартапов}}",
     "proofAndCounting": "и это не всё",
     "sectorRealEstate": "Недвижимость",
     "sectorPosErp": "POS / ERP"

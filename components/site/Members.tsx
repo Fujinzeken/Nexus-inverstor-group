@@ -9,18 +9,29 @@ type Member = {
   // Per-logo visual scale to compensate for inconsistent source crops/padding.
   // Default = scale-100. Use the Tailwind class string.
   scale?: string;
-  // Skip the universal white-silhouette filter. Used for the Shaffof JPG
-  // (no transparent bg — the filter would render it as a solid white block).
-  // Remove this flag once a transparent version is supplied.
+  // Skip the universal `brightness-0 invert` filter. Use when the asset is
+  // already baked to opaque white on a transparent background (e.g. a logo
+  // whose strokes are too thin/low-opacity to survive the filter cleanly).
   noFilter?: boolean;
   // Render the company name beside the logo in the marquee pill. Default:
   // false — most logos already include the name as part of the mark, so a
   // separate label would be redundant.
   showName?: boolean;
+  // Use a wider logo box for banner-aspect wordmarks so the image renders at
+  // natural pixel density instead of being CSS-scaled (which blurs the
+  // Next/Image-optimized asset).
+  //   true  → 96px box (default 256px tile)
+  //   "xl"  → 128px box (default 256px tile)
+  //   "xxl" → 176px box inside a widened 320px tile
+  wide?: boolean | "xl" | "xxl";
 };
 
 const MEMBERS: Member[] = [
-  { name: "Shaffof", logo: "/assets/members/IMG_1408.JPG", noFilter: true },
+  {
+    name: "Shaffof",
+    logo: "/assets/members/shaffof.png",
+    wide: true,
+  },
   { name: "Space Coworking", logo: "/assets/members/IMG_1409.png" },
   { name: "Xorozman Oil", logo: "/assets/members/IMG_1411.png" },
   {
@@ -49,7 +60,15 @@ const MEMBERS: Member[] = [
   {
     name: "Orient Group",
     logo: "/assets/members/IMG_1422.png",
-    scale: "scale-[1.7]",
+    // 4.55:1 banner aspect (icon + ORIENT wordmark + GROUP MANAGEMENT). The
+    // 96px box renders the image at ~96×21px — small but visible thanks to
+    // the asset prep below.
+    wide: true,
+    // Source asset was prepped to opaque white with preserved anti-aliasing
+    // (original outlined strokes were too faint to survive the CSS filter
+    // cleanly, and the earlier binary-threshold pass made edges blocky when
+    // downscaled).
+    noFilter: true,
   },
   {
     name: "Alutex",
@@ -65,7 +84,7 @@ const MEMBERS: Member[] = [
   {
     name: "Universalbank",
     logo: "/assets/members/tg_image_466448288.png",
-    scale: "scale-[1.7]",
+    wide: "xl",
   },
   {
     name: "Trustbank",
@@ -106,7 +125,6 @@ export function Members() {
             {t("description")}
           </p>
         </div>
-
       </div>
 
       {/* Members marquee */}
@@ -193,18 +211,35 @@ function MarqueeRow({
 
 function MemberMark({ member }: { member: Member }) {
   const logoFilter = member.noFilter ? "" : "brightness-0 invert";
+  const tileWidth = member.wide === "xxl" ? "w-80" : "w-64";
+  const boxClass =
+    member.wide === "xxl"
+      ? "h-12 w-44"
+      : member.wide === "xl"
+        ? "h-12 w-32"
+        : member.wide
+          ? "h-12 w-24"
+          : "h-12 w-12";
+  const sizes =
+    member.wide === "xxl"
+      ? "176px"
+      : member.wide === "xl"
+        ? "128px"
+        : member.wide
+          ? "96px"
+          : "48px";
 
   return (
     <div
-      className="group flex h-20 w-64 shrink-0 items-center gap-4 rounded-xl border border-border bg-background-elevated/30 px-4 transition-all duration-300 hover:border-accent/40 hover:bg-background-elevated/60"
+      className={`group flex h-20 ${tileWidth} shrink-0 items-center gap-4 rounded-xl border border-border bg-background-elevated/30 px-4 transition-all duration-300 hover:border-accent/40 hover:bg-background-elevated/60`}
       title={member.name}
     >
-      <div className="relative h-12 w-12 shrink-0">
+      <div className={`relative ${boxClass} shrink-0`}>
         <Image
           src={member.logo}
           alt={`${member.name} logo`}
           fill
-          sizes="48px"
+          sizes={sizes}
           className={`object-contain ${logoFilter} ${member.scale ?? ""}`}
         />
       </div>

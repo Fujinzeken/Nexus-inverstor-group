@@ -37,9 +37,8 @@
       "exitBody": "Structured paths to liquidity — from secondary sales to acquisitions and IPOs."
     },
     "proofEyebrow": "Club portfolio · so far",
-    "proofSubtitle": "deployed across the club's portfolio to date",
-    "proofFirstInvestment": "1st investment",
-    "proofSecondInvestment": "2nd investment",
+    "proofDeployedLabel": "deployed",
+    "proofStartupsLabel": "{count, plural, one {startup} other {startups}}",
     "proofAndCounting": "and counting",
     "sectorRealEstate": "RealEstate",
     "sectorPosErp": "POS / ERP"

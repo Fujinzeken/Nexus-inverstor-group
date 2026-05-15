@@ -123,160 +123,115 @@ export function Services() {
           ))}
         </div>
 
-        {/* Proof — club portfolio timeline */}
-        <PortfolioTimeline />
+        {/* Proof — capital deployed + portfolio count */}
+        <PortfolioProof />
       </div>
     </section>
   );
 }
 
-type TimelineNodeData = {
-  name: string;
-  sector: string;
-  logo: string;
-  caption: string;
-};
+// Update these two values when a new investment closes — the stat panel
+// reflects them automatically, no layout work required.
+const DEPLOYED_AMOUNT = "$170K";
+const STARTUP_COUNT = 2;
 
-function PortfolioTimeline() {
+function PortfolioProof() {
   const t = useTranslations("Services");
-  const TIMELINE_NODES: TimelineNodeData[] = [
-    {
-      name: "joymee",
-      sector: t("sectorRealEstate"),
-      logo: "/assets/joymee.svg",
-      caption: t("proofFirstInvestment"),
-    },
-    {
-      name: "AliPos",
-      sector: t("sectorPosErp"),
-      logo: "/assets/alipos.webp",
-      caption: t("proofSecondInvestment"),
-    },
-  ];
+  const paddedCount = String(STARTUP_COUNT).padStart(2, "0");
 
   return (
-    <div className="relative mt-24 overflow-hidden rounded-3xl border border-accent/25 bg-background-elevated/50 p-8 backdrop-blur-sm sm:p-12 lg:mt-28 lg:p-16">
+    <div className="relative mt-24 overflow-hidden rounded-3xl border border-accent/25 bg-background-elevated/50 px-8 py-12 backdrop-blur-sm sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
+      {/* Ambient gradient backdrops */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,182,255,0.28),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(79,182,255,0.3),transparent_65%)] blur-3xl"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(138,107,255,0.22),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute -right-24 bottom-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle_at_center,rgba(138,107,255,0.24),transparent_65%)] blur-3xl"
       />
 
-      {/* Hero stat */}
+      {/* Faint corner ticks — anchor the composition like a tearsheet */}
+      <CornerTicks />
+
       <div className="relative flex flex-col items-center text-center">
+        {/* Eyebrow */}
         <div className="flex items-center gap-3">
           <span className="h-px w-8 bg-accent" />
           <span className="eyebrow">{t("proofEyebrow")}</span>
           <span className="h-px w-8 bg-accent" />
         </div>
-        <div className="mt-6 text-[72px] font-semibold leading-none tracking-tight sm:text-[96px] lg:text-[120px]">
-          <span className="text-gradient drop-shadow-[0_10px_40px_rgba(79,182,255,0.35)]">
-            $170K
+
+        {/* Hero — capital deployed */}
+        <div className="mt-8 text-[64px] font-semibold leading-[0.9] tracking-tight sm:text-[96px] lg:text-[128px]">
+          <span className="text-gradient drop-shadow-[0_15px_60px_rgba(79,182,255,0.45)]">
+            {DEPLOYED_AMOUNT}
           </span>
         </div>
-        <div className="mt-4 text-base text-muted sm:text-lg">
-          {t("proofSubtitle")}
+        <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.35em] text-accent/70 sm:text-xs">
+          {t("proofDeployedLabel")}
         </div>
-      </div>
 
-      {/* Desktop horizontal timeline */}
-      <div className="relative mt-16 hidden md:block lg:mt-20">
+        {/* Flow connector — capital moves into portfolio companies. The
+            pulse dot at the midpoint signals an active, live pipeline. */}
         <div
           aria-hidden
-          className="absolute left-[16.66%] right-[16.66%] top-3 h-px bg-linear-to-r from-accent via-accent to-accent/0"
-        />
-        <div className="relative grid grid-cols-3">
-          {TIMELINE_NODES.map((node) => (
-            <TimelineNode key={node.name} node={node} />
-          ))}
-          <div className="flex flex-col items-center">
-            <span className="relative flex h-6 w-6 items-center justify-center rounded-full border border-dashed border-accent/50 bg-background" />
-            <span aria-hidden className="mt-2 h-10 w-px bg-border/40" />
-            <div className="h-20 w-20" aria-hidden />
-            <div className="mt-4 text-[11px] font-semibold uppercase tracking-widest text-muted">
-              {t("proofAndCounting")}
-            </div>
-          </div>
+          className="relative my-7 flex h-16 w-px items-center justify-center sm:h-20 lg:h-24"
+        >
+          <span className="absolute inset-0 bg-linear-to-b from-accent/0 via-accent/70 to-accent/0" />
+          <span className="absolute inset-x-[-3px] top-0 h-px bg-accent/60" />
+          <span className="absolute inset-x-[-3px] bottom-0 h-px bg-accent/60" />
+          <span className="relative h-2.5 w-2.5 rounded-full bg-accent shadow-[0_0_20px_rgba(79,182,255,0.9)]">
+            <span className="absolute inset-[-6px] rounded-full bg-accent/30 animate-ping" />
+          </span>
         </div>
-      </div>
 
-      {/* Mobile vertical timeline */}
-      <div className="relative mt-12 md:hidden">
-        <div
-          aria-hidden
-          className="absolute left-3 top-3 bottom-8 w-px bg-linear-to-b from-accent via-accent to-accent/0"
-        />
-        <ul className="relative space-y-8">
-          {TIMELINE_NODES.map((node) => (
-            <li key={node.name} className="flex items-start gap-5">
-              <span className="relative mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_16px_rgba(79,182,255,0.5)]">
-                <span className="absolute inset-0 rounded-full bg-accent/30 animate-pulse" />
-                <span className="relative h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              <div className="flex items-center gap-4">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white">
-                  <Image
-                    src={node.logo}
-                    alt={`${node.name} logo`}
-                    fill
-                    sizes="56px"
-                    className="object-contain p-1.5"
-                  />
-                </div>
-                <div>
-                  <div className="text-base font-semibold text-foreground">
-                    {node.name}
-                  </div>
-                  <div className="text-xs text-muted">{node.sector}</div>
-                  <div className="mt-1 text-[11px] font-semibold uppercase tracking-widest text-accent/80">
-                    {node.caption}
-                  </div>
-                </div>
-              </div>
-            </li>
-          ))}
-          <li className="flex items-center gap-5">
-            <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-dashed border-accent/50 bg-background" />
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-muted">
-              {t("proofAndCounting")}
-            </div>
-          </li>
-        </ul>
+        {/* Count — framed in brackets, leading-zero formatted to read as a
+            precision metric (no matter the size: 02, 14, 99). */}
+        <div className="flex items-baseline gap-2 sm:gap-3">
+          <span className="text-2xl font-light text-accent/50 sm:text-3xl lg:text-4xl">
+            [
+          </span>
+          <span className="text-[48px] font-semibold leading-none tracking-tight text-foreground sm:text-[68px] lg:text-[88px]">
+            {paddedCount}
+          </span>
+          <span className="text-2xl font-light text-accent/50 sm:text-3xl lg:text-4xl">
+            ]
+          </span>
+        </div>
+        <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.35em] text-accent/70 sm:text-xs">
+          {t("proofStartupsLabel", { count: STARTUP_COUNT })}
+        </div>
+
+        {/* And counting — live-indicator pill: the tiny ping dot makes it
+            feel like the number could tick up at any moment. */}
+        <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-background/40 px-4 py-1.5 backdrop-blur-sm">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inset-0 rounded-full bg-accent opacity-70 animate-ping" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-accent" />
+          </span>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-accent/90 sm:text-[11px]">
+            {t("proofAndCounting")}
+          </span>
+        </div>
       </div>
     </div>
   );
 }
 
-function TimelineNode({ node }: { node: TimelineNodeData }) {
+function CornerTicks() {
   return (
-    <div className="flex flex-col items-center">
-      <span className="relative flex h-6 w-6 items-center justify-center rounded-full border-2 border-accent bg-background shadow-[0_0_24px_rgba(79,182,255,0.6)]">
-        <span className="absolute inset-0 rounded-full bg-accent/30 animate-pulse" />
-        <span className="relative h-2 w-2 rounded-full bg-accent" />
-      </span>
-      <span
-        aria-hidden
-        className="mt-2 h-10 w-px bg-linear-to-b from-accent/60 to-border"
-      />
-      <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-border bg-white">
-        <Image
-          src={node.logo}
-          alt={`${node.name} logo`}
-          fill
-          sizes="80px"
-          className="object-contain p-3"
-        />
-      </div>
-      <div className="mt-4 text-base font-semibold text-foreground">
-        {node.name}
-      </div>
-      <div className="mt-1 text-xs text-muted">{node.sector}</div>
-      <div className="mt-2 text-[11px] font-semibold uppercase tracking-widest text-accent/80">
-        {node.caption}
-      </div>
+    <div aria-hidden className="pointer-events-none absolute inset-6 sm:inset-8 lg:inset-10">
+      {/* Each corner gets a tiny L-shaped tick — subtle but adds a
+          financial-tearsheet feel to the panel. */}
+      <span className="absolute left-0 top-0 h-3 w-px bg-accent/40" />
+      <span className="absolute left-0 top-0 h-px w-3 bg-accent/40" />
+      <span className="absolute right-0 top-0 h-3 w-px bg-accent/40" />
+      <span className="absolute right-0 top-0 h-px w-3 bg-accent/40" />
+      <span className="absolute left-0 bottom-0 h-3 w-px bg-accent/40" />
+      <span className="absolute left-0 bottom-0 h-px w-3 bg-accent/40" />
+      <span className="absolute right-0 bottom-0 h-3 w-px bg-accent/40" />
+      <span className="absolute right-0 bottom-0 h-px w-3 bg-accent/40" />
     </div>
   );
 }

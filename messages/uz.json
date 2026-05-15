@@ -37,9 +37,8 @@
       "exitBody": "Likvidlikka tizimli yo'llar — ikkilamchi sotuvdan tortib, qo'shib olishlar va IPO'gacha."
     },
     "proofEyebrow": "Klub portfeli · hozirgacha",
-    "proofSubtitle": "klub portfeliga shu vaqtgacha joylashtirilgan",
-    "proofFirstInvestment": "1-investitsiya",
-    "proofSecondInvestment": "2-investitsiya",
+    "proofDeployedLabel": "joylashtirilgan",
+    "proofStartupsLabel": "{count, plural, one {startup} other {startup}}",
     "proofAndCounting": "va davom etmoqda",
     "sectorRealEstate": "Ko'chmas mulk",
     "sectorPosErp": "POS / ERP"
