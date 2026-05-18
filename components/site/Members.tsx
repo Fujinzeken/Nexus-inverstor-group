@@ -1,103 +1,20 @@
-// Real data sourced from the Nexus Capital Management investor deck.
+// Member data comes from Sanity at runtime — see sanity/queries/members.ts.
+// Edit additions / removals / logo swaps in Studio at /studio → Members.
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { fetchMembers, type MemberDoc } from "@/sanity/queries/members";
 
-type Member = {
-  name: string;
-  logo: string;
-  // Per-logo visual scale to compensate for inconsistent source crops/padding.
-  // Default = scale-100. Use the Tailwind class string.
-  scale?: string;
-  // Skip the universal `brightness-0 invert` filter. Use when the asset is
-  // already baked to opaque white on a transparent background (e.g. a logo
-  // whose strokes are too thin/low-opacity to survive the filter cleanly).
-  noFilter?: boolean;
-  // Render the company name beside the logo in the marquee pill. Default:
-  // false — most logos already include the name as part of the mark, so a
-  // separate label would be redundant.
-  showName?: boolean;
-  // Use a wider logo box for banner-aspect wordmarks so the image renders at
-  // natural pixel density instead of being CSS-scaled (which blurs the
-  // Next/Image-optimized asset).
-  //   true  → 96px box (default 256px tile)
-  //   "xl"  → 128px box (default 256px tile)
-  //   "xxl" → 176px box inside a widened 320px tile
-  wide?: boolean | "xl" | "xxl";
-};
+export async function Members() {
+  // Async server component — must use getTranslations (awaited), not the
+  // useTranslations hook, which is for sync server components / client.
+  const t = await getTranslations("Members");
+  const members = await fetchMembers();
+  const half = Math.ceil(members.length / 2);
+  const rowA = members.slice(0, half);
+  const rowB = members.slice(half);
 
-const MEMBERS: Member[] = [
-  {
-    name: "Shaffof",
-    logo: "/assets/members/shaffof.png",
-    wide: true,
-  },
-  { name: "Space Coworking", logo: "/assets/members/IMG_1409.png" },
-  { name: "Xorozman Oil", logo: "/assets/members/IMG_1411.png" },
-  {
-    name: "Royal Taxi",
-    logo: "/assets/members/IMG_1414.png",
-    scale: "scale-[1.7]",
-  },
-  { name: "GDF", logo: "/assets/members/IMG_1415.png" },
-  {
-    name: "Sun-Hightech",
-    logo: "/assets/members/IMG_1416.png",
-    scale: "scale-150",
-  },
-  { name: "Max Way", logo: "/assets/members/IMG_1417.png" },
-  { name: "Rozmetov", logo: "/assets/members/IMG_1418.png" },
-  {
-    name: "UTax",
-    logo: "/assets/members/IMG_1420.png",
-    scale: "scale-150",
-  },
-  {
-    name: "ProCab",
-    logo: "/assets/members/IMG_1421.png",
-    scale: "scale-150",
-  },
-  {
-    name: "Orient Group",
-    logo: "/assets/members/IMG_1422.png",
-    // 4.55:1 banner aspect (icon + ORIENT wordmark + GROUP MANAGEMENT). The
-    // 96px box renders the image at ~96×21px — small but visible thanks to
-    // the asset prep below.
-    wide: true,
-    // Source asset was prepped to opaque white with preserved anti-aliasing
-    // (original outlined strokes were too faint to survive the CSS filter
-    // cleanly, and the earlier binary-threshold pass made edges blocky when
-    // downscaled).
-    noFilter: true,
-  },
-  {
-    name: "Alutex",
-    logo: "/assets/members/alutex.png",
-    scale: "scale-150",
-  },
-  {
-    name: "Founders Hub",
-    logo: "/assets/members/foundershub-logo-inverted-rgb-1200px-w-72ppi.png",
-    scale: "scale-150",
-  },
-  { name: "Sam Express", logo: "/assets/members/samexpress.png" },
-  {
-    name: "Universalbank",
-    logo: "/assets/members/tg_image_466448288.png",
-    wide: "xl",
-  },
-  {
-    name: "Trustbank",
-    logo: "/assets/members/trastbank.svg",
-    scale: "scale-150",
-  },
-];
-
-const ROW_A = MEMBERS.slice(0, 8);
-const ROW_B = MEMBERS.slice(8, 16);
-
-export function Members() {
-  const t = useTranslations("Members");
   return (
     <section
       id="members"
@@ -133,8 +50,8 @@ export function Members() {
           <p className="eyebrow text-center">{t("foundingMembers")}</p>
         </div>
         <div className="mt-8 space-y-4 marquee-mask">
-          <MarqueeRow items={ROW_A} direction="left" />
-          <MarqueeRow items={ROW_B} direction="right" />
+          <MarqueeRow items={rowA} direction="left" />
+          <MarqueeRow items={rowB} direction="right" />
         </div>
       </div>
 
@@ -191,7 +108,7 @@ function MarqueeRow({
   items,
   direction,
 }: {
-  items: Member[];
+  items: MemberDoc[];
   direction: "left" | "right";
 }) {
   const doubled = [...items, ...items];
@@ -202,14 +119,14 @@ function MarqueeRow({
     <div className="flex overflow-hidden">
       <div className={`flex shrink-0 gap-4 pr-4 ${animClass}`}>
         {doubled.map((member, i) => (
-          <MemberMark key={`${member.name}-${i}`} member={member} />
+          <MemberMark key={`${member._id}-${i}`} member={member} />
         ))}
       </div>
     </div>
   );
 }
 
-function MemberMark({ member }: { member: Member }) {
+function MemberMark({ member }: { member: MemberDoc }) {
   const logoFilter = member.noFilter ? "" : "brightness-0 invert";
   const tileWidth = member.wide === "xxl" ? "w-80" : "w-64";
   const boxClass =
@@ -217,7 +134,7 @@ function MemberMark({ member }: { member: Member }) {
       ? "h-12 w-44"
       : member.wide === "xl"
         ? "h-12 w-32"
-        : member.wide
+        : member.wide === "true"
           ? "h-12 w-24"
           : "h-12 w-12";
   const sizes =
@@ -225,7 +142,7 @@ function MemberMark({ member }: { member: Member }) {
       ? "176px"
       : member.wide === "xl"
         ? "128px"
-        : member.wide
+        : member.wide === "true"
           ? "96px"
           : "48px";
 
@@ -236,7 +153,7 @@ function MemberMark({ member }: { member: Member }) {
     >
       <div className={`relative ${boxClass} shrink-0`}>
         <Image
-          src={member.logo}
+          src={member.logoUrl}
           alt={`${member.name} logo`}
           fill
           sizes={sizes}

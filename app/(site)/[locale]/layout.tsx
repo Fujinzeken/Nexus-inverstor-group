@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import "../globals.css";
+import "../../globals.css";
 import { Footer } from "@/components/site/Footer";
 import { routing } from "@/i18n/routing";
 

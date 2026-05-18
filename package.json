@@ -6,13 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrate:translations": "tsx --env-file=.env scripts/migrate-translations.ts",
+    "migrate:stats": "tsx --env-file=.env scripts/migrate-stats.ts",
+    "migrate:members": "tsx --env-file=.env scripts/migrate-members.ts",
+    "migrate:portfolio": "tsx --env-file=.env scripts/migrate-portfolio.ts",
+    "migrate:founders": "tsx --env-file=.env scripts/migrate-founders.ts",
+    "migrate:about-thesis": "tsx --env-file=.env scripts/migrate-about-thesis.ts"
   },
   "dependencies": {
+    "@sanity/client": "^7.22.0",
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/vision": "^5.25.1",
     "next": "16.2.2",
     "next-intl": "^4.9.1",
+    "next-sanity": "^12.4.5",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "sanity": "^5.25.1",
+    "styled-components": "^6.4.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -22,6 +34,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.2",
     "tailwindcss": "^4",
+    "tsx": "^4.22.1",
     "typescript": "^5"
   }
 }

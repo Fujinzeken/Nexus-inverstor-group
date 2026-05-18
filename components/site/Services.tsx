@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { fetchStats } from "@/sanity/queries/stats";
 
 type Pillar = {
   num: string;
@@ -130,14 +132,15 @@ export function Services() {
   );
 }
 
-// Update these two values when a new investment closes — the stat panel
-// reflects them automatically, no layout work required.
-const DEPLOYED_AMOUNT = "$170K";
-const STARTUP_COUNT = 2;
-
-function PortfolioProof() {
-  const t = useTranslations("Services");
-  const paddedCount = String(STARTUP_COUNT).padStart(2, "0");
+// Stats are sourced from the Sanity "Portfolio stats" singleton — the
+// client edits them in Studio and changes show up here within ~60 sec.
+// fetchStats returns sensible fallbacks if Sanity is unreachable.
+async function PortfolioProof() {
+  // Async server component — must use getTranslations (awaited), not the
+  // useTranslations hook, which is only valid in sync server components.
+  const t = await getTranslations("Services");
+  const { deployedAmount, startupCount } = await fetchStats();
+  const paddedCount = String(startupCount).padStart(2, "0");
 
   return (
     <div className="relative mt-24 overflow-hidden rounded-3xl border border-accent/25 bg-background-elevated/50 px-8 py-12 backdrop-blur-sm sm:px-12 sm:py-14 lg:mt-28 lg:px-16 lg:py-16">
@@ -165,7 +168,7 @@ function PortfolioProof() {
         {/* Hero — capital deployed */}
         <div className="mt-8 text-[64px] font-semibold leading-[0.9] tracking-tight sm:text-[96px] lg:text-[128px]">
           <span className="text-gradient drop-shadow-[0_15px_60px_rgba(79,182,255,0.45)]">
-            {DEPLOYED_AMOUNT}
+            {deployedAmount}
           </span>
         </div>
         <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.35em] text-accent/70 sm:text-xs">
@@ -200,7 +203,7 @@ function PortfolioProof() {
           </span>
         </div>
         <div className="mt-2 text-[10px] font-semibold uppercase tracking-[0.35em] text-accent/70 sm:text-xs">
-          {t("proofStartupsLabel", { count: STARTUP_COUNT })}
+          {t("proofStartupsLabel", { count: startupCount })}
         </div>
 
         {/* And counting — live-indicator pill: the tiny ping dot makes it

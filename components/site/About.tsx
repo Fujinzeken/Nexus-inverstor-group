@@ -1,9 +1,14 @@
 // Real content sourced from the Nexus Capital Management deck:
-// - Thesis numbers from slide 3 (S&P 500 1995 vs 2025)
-// - Founder bios and headshots from slide 2
+// - Thesis numbers from slide 3 (S&P 500 1995 vs 2025) — now editable in
+//   Studio at /studio → About thesis numbers (singleton).
+// - Founder bios and headshots from slide 2 — also in Studio at
+//   /studio → Founders. The grid below is currently hidden behind a
+//   `{false && …}` gate; flip to render.
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { fetchAboutThesis } from "@/sanity/queries/aboutThesis";
 
 type Founder = {
   name: string;
@@ -37,8 +42,11 @@ const FOUNDERS: Founder[] = [
   },
 ];
 
-export function About() {
-  const t = useTranslations("About");
+export async function About() {
+  // Async server component — use getTranslations (awaited), not the
+  // useTranslations hook (sync-only).
+  const t = await getTranslations("About");
+  const thesis = await fetchAboutThesis();
   return (
     <section
       id="about"
@@ -71,20 +79,20 @@ export function About() {
             <div className="relative h-full rounded-3xl border border-border bg-background-elevated/40 p-8 backdrop-blur-sm">
               <div className="eyebrow">{t("block1995Eyebrow")}</div>
               <div className="mt-6 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
-                $461B
+                {thesis.marketCap1995}
               </div>
               <div className="mt-2 text-sm text-muted">{t("block1995Caption")}</div>
               <div className="mt-8 h-px w-full bg-border" />
               <div className="mt-6 flex items-end justify-between gap-4">
                 <div>
                   <div className="text-3xl font-semibold text-foreground">
-                    16.6%
+                    {thesis.techShare1995}
                   </div>
                   <div className="mt-1 text-xs text-muted">{t("sectorTech")}</div>
                 </div>
                 <div className="text-right">
                   <div className="text-3xl font-semibold text-muted">
-                    83.4%
+                    {thesis.otherShare1995}
                   </div>
                   <div className="mt-1 text-xs text-muted">{t("sectorOther")}</div>
                 </div>
@@ -103,7 +111,7 @@ export function About() {
               <div className="relative">
                 <div className="eyebrow text-accent">{t("block2025Eyebrow")}</div>
                 <div className="mt-6 text-5xl font-semibold tracking-tight text-foreground sm:text-6xl">
-                  $25.5T
+                  {thesis.marketCap2025}
                 </div>
                 <div className="mt-2 text-sm text-muted">
                   {t("block2025Caption")}
@@ -112,13 +120,13 @@ export function About() {
                 <div className="mt-6 flex items-end justify-between gap-4">
                   <div>
                     <div className="text-3xl font-semibold text-gradient">
-                      91.6%
+                      {thesis.techShare2025}
                     </div>
                     <div className="mt-1 text-xs text-muted">{t("sectorTech")}</div>
                   </div>
                   <div className="text-right">
                     <div className="text-3xl font-semibold text-muted">
-                      8.4%
+                      {thesis.otherShare2025}
                     </div>
                     <div className="mt-1 text-xs text-muted">
                       {t("sectorOther")}
@@ -139,7 +147,9 @@ export function About() {
                 </p>
               </div>
               <div className="mt-8 rounded-2xl border border-accent/30 bg-accent/5 p-5">
-                <div className="text-4xl font-semibold text-gradient">75%</div>
+                <div className="text-4xl font-semibold text-gradient">
+                  {thesis.shiftCallout}
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-foreground">
                   {t("shiftCalloutBefore")}{" "}
                   <span className="font-semibold">

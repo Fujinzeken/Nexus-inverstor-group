@@ -1,37 +1,16 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import {
+  fetchPortfolio,
+  type Locale,
+  type PortfolioDoc,
+} from "@/sanity/queries/portfolio";
 
-type Startup = {
-  name: string;
-  sector: string;
-  website: string;
-  websiteLabel: string;
-  description: string;
-  logo: string;
-};
-
-export function Portfolio() {
-  const t = useTranslations("Portfolio");
-  const tServices = useTranslations("Services");
-
-  const STARTUPS: Startup[] = [
-    {
-      name: "joymee",
-      sector: tServices("sectorRealEstate"),
-      website: "https://www.joymee.uz",
-      websiteLabel: "www.joymee.uz",
-      description: t("joymeeDescription"),
-      logo: "/assets/joymee.svg",
-    },
-    {
-      name: "AliPos",
-      sector: tServices("sectorPosErp"),
-      website: "https://www.alipos.uz",
-      websiteLabel: "www.alipos.uz",
-      description: t("aliposDescription"),
-      logo: "/assets/alipos.webp",
-    },
-  ];
+export async function Portfolio() {
+  const t = await getTranslations("Portfolio");
+  const locale = (await getLocale()) as Locale;
+  const startups = await fetchPortfolio(locale);
 
   return (
     <section
@@ -56,8 +35,8 @@ export function Portfolio() {
         </div>
 
         <ul className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {STARTUPS.map((s) => (
-            <PortfolioCard key={s.name} startup={s} />
+          {startups.map((s) => (
+            <PortfolioCard key={s._id} startup={s} />
           ))}
         </ul>
       </div>
@@ -65,14 +44,14 @@ export function Portfolio() {
   );
 }
 
-function PortfolioCard({ startup }: { startup: Startup }) {
+function PortfolioCard({ startup }: { startup: PortfolioDoc }) {
   const t = useTranslations("Portfolio");
   return (
     <li className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-background-elevated/40 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-background-elevated/70 hover:shadow-[0_20px_60px_-20px_rgba(79,182,255,0.4)]">
       <div className="flex items-center gap-4">
         <div className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white">
           <Image
-            src={startup.logo}
+            src={startup.logoUrl}
             alt={`${startup.name} logo`}
             fill
             sizes="64px"
